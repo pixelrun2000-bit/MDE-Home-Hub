@@ -33,7 +33,7 @@ class MorePagesPage extends StatelessWidget {
       children: [
         const Text('Explore MDE Home', style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold)),
         const SizedBox(height: 7),
-        const Text('20 additional screens for managing your smart home.', style: TextStyle(color: Colors.white60)),
+        const Text('20 additional screens for managing your smart home.', style: TextStyle(color: Colors.black54)),
         const SizedBox(height: 18),
         ..._pages.asMap().entries.map((entry) => Card(
           margin: const EdgeInsets.only(bottom: 9),
@@ -48,7 +48,7 @@ class MorePagesPage extends StatelessWidget {
           ),
         )),
         const SizedBox(height: 10),
-        const Text('Preview screens: live device pairing, billing, hub diagnostics and account security need their backend integrations before they can perform real actions.', style: TextStyle(color: Colors.white54, fontSize: 12, height: 1.4)),
+        const Text('Preview screens: live device pairing, billing, hub diagnostics and account security need their backend integrations before they can perform real actions.', style: TextStyle(color: Colors.black54, fontSize: 12, height: 1.4)),
       ],
     )),
   );
@@ -75,24 +75,24 @@ class _FeaturePage extends StatelessWidget {
         height: 150,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(24),
-          gradient: const LinearGradient(colors: [Color(0xFF1D4775), Color(0xFF123052)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+          gradient: const LinearGradient(colors: [Color(0xFFEAF2FF), Color(0xFFF7FAFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
         ),
-        child: Icon(info.icon, size: 62, color: Colors.white),
+        child: Icon(info.icon, size: 62, color: AppTheme.navy),
       ),
       const SizedBox(height: 24),
       Text('SCREEN ${number.toString().padLeft(2, '0')} / 25', style: const TextStyle(color: Color(0xFF55C6B2), letterSpacing: 1.5, fontSize: 11, fontWeight: FontWeight.bold)),
       const SizedBox(height: 10),
       Text(info.title, style: const TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
       const SizedBox(height: 10),
-      Text(info.description, style: const TextStyle(color: Colors.white70, height: 1.55)),
+      Text(info.description, style: const TextStyle(color: Colors.black87, height: 1.55)),
       const SizedBox(height: 24),
       Container(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(color: const Color(0xFF172D49), borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: const Color(0xFFFFFFFF), borderRadius: BorderRadius.circular(16)),
         child: const Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Icon(Icons.info_outline, color: Color(0xFF55C6B2)),
           SizedBox(width: 10),
-          Expanded(child: Text('This screen is part of the mobile navigation preview. Features that need hardware, billing or account services will be activated after their integrations are implemented.', style: TextStyle(color: Colors.white70, height: 1.4))),
+          Expanded(child: Text('This screen is part of the mobile navigation preview. Features that need hardware, billing or account services will be activated after their integrations are implemented.', style: TextStyle(color: Colors.black87, height: 1.4))),
         ]),
       ),
     ]),
