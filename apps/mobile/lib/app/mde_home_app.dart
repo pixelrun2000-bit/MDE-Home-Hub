@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../core/state/home_state.dart';
 import '../core/theme/app_theme.dart';
-import '../features/shell/presentation/home_shell.dart';
+import '../features/splash/presentation/splash_screen.dart';
 
 class MdeHomeApp extends StatelessWidget {
   const MdeHomeApp({super.key});
@@ -15,7 +15,7 @@ class MdeHomeApp extends StatelessWidget {
         title: 'MDE Home',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
-        home: const HomeShell(),
+        home: const SplashScreen(),
       ),
     );
   }
