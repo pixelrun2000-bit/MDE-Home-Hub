@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../core/state/home_state.dart';
 import '../core/theme/app_theme.dart';
 import '../features/shell/presentation/home_shell.dart';
 
@@ -7,11 +9,14 @@ class MdeHomeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'MDE Home',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.dark,
-      home: const HomeShell(),
+    return ChangeNotifierProvider(
+      create: (_) => HomeState(),
+      child: MaterialApp(
+        title: 'MDE Home',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.dark,
+        home: const HomeShell(),
+      ),
     );
   }
 }
