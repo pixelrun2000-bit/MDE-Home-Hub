@@ -9,7 +9,7 @@ class ProfilePage extends StatelessWidget {
     const CircleAvatar(radius: 34, child: Icon(Icons.person_outline, size: 34)),
     const SizedBox(height: 10),
     const Center(child: Text('Home owner', style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold))),
-    const Center(child: Text('MDE Home · Local demo', style: TextStyle(color: Colors.white60))),
+    const Center(child: Text('MDE Home · Local demo', style: TextStyle(color: Colors.black54))),
     const SizedBox(height: 24),
     const _Setting(icon: Icons.home_work_outlined, title: 'My home'),
     const _Setting(icon: Icons.people_outline, title: 'Members and access'),
@@ -18,7 +18,7 @@ class ProfilePage extends StatelessWidget {
     const _Setting(icon: Icons.security_outlined, title: 'Security and privacy'),
     const _Setting(icon: Icons.settings_outlined, title: 'App settings'),
     const SizedBox(height: 18),
-    const Text('MDE HOME  •  BUILD 0.1.0', textAlign: TextAlign.center, style: TextStyle(color: Colors.white38, fontSize: 10, letterSpacing: 1.2)),
+    const Text('MDE HOME  •  BUILD 0.1.0', textAlign: TextAlign.center, style: TextStyle(color: Colors.black38, fontSize: 10, letterSpacing: 1.2)),
   ]);
 }
 
