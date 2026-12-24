@@ -6,7 +6,7 @@ class AutomationsPage extends StatelessWidget {
   Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(20), children: [
     const Text('Routines', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
     const SizedBox(height: 8),
-    const Text('Make your home work around your day.', style: TextStyle(color: Colors.white60)),
+    const Text('Make your home work around your day.', style: TextStyle(color: Colors.black54)),
     const SizedBox(height: 24),
     _Routine(icon: Icons.wb_sunny_outlined, title: 'Good morning', detail: 'Turn on lights and open curtains', enabled: true),
     _Routine(icon: Icons.nightlight_round, title: 'Good night', detail: 'Turn off selected lights', enabled: false),
@@ -14,7 +14,7 @@ class AutomationsPage extends StatelessWidget {
     const SizedBox(height: 18),
     OutlinedButton.icon(onPressed: () {}, icon: const Icon(Icons.add), label: const Text('Create routine')),
     const SizedBox(height: 12),
-    const Text('Demo routines only. Automation execution will be connected after the device command engine is implemented.', style: TextStyle(color: Colors.white54, fontSize: 12)),
+    const Text('Demo routines only. Automation execution will be connected after the device command engine is implemented.', style: TextStyle(color: Colors.black54, fontSize: 12)),
   ]);
 }
 
