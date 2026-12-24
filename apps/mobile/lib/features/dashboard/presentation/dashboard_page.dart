@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/state/home_state.dart';
 import '../../../shared/widgets/device_card.dart';
@@ -8,7 +9,7 @@ class DashboardPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final state = HomeState();
+    final state = context.watch<HomeState>();
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
       children: [
@@ -51,7 +52,7 @@ class DashboardPage extends StatelessWidget {
         GridView.count(
           crossAxisCount: 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
           mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 1.22,
-          children: state.devices.take(4).map((device) => DeviceCard(device: device, onToggle: () {})).toList(),
+          children: state.devices.take(4).map((device) => DeviceCard(device: device, onToggle: () => state.toggle(device.id))).toList(),
         ),
         const SizedBox(height: 20),
         const Text('Your spaces', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
