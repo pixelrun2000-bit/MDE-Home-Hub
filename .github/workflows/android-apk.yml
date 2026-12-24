@@ -18,6 +18,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+      - name: Generate Android platform
+        working-directory: apps/mobile
+        run: flutter create --platforms=android --org com.mde.home .
       - name: Install dependencies
         working-directory: apps/mobile
         run: flutter pub get
