@@ -12,7 +12,7 @@ class DevicesPage extends StatelessWidget {
     return ListView(padding: const EdgeInsets.all(20), children: [
       const Text('Devices', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
       const SizedBox(height: 6),
-      const Text('All the devices in your home', style: TextStyle(color: Colors.white60)),
+      const Text('All the devices in your home', style: TextStyle(color: Colors.black54)),
       const SizedBox(height: 20),
       Wrap(spacing: 10, runSpacing: 10, children: [
         for (final kind in DeviceKind.values)
