@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../hubs/presentation/home_assistant_setup_page.dart';
 
 class MorePagesPage extends StatelessWidget {
   const MorePagesPage({super.key});
@@ -44,7 +45,9 @@ class MorePagesPage extends StatelessWidget {
             subtitle: Text(entry.value.subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
             trailing: const Icon(Icons.chevron_right_rounded),
             onTap: () => Navigator.of(context).push(MaterialPageRoute(
-              builder: (_) => _FeaturePage(info: entry.value, number: entry.key + 6),
+              builder: (_) => entry.value.title == 'Hub management'
+                  ? const HomeAssistantSetupPage()
+                  : _FeaturePage(info: entry.value, number: entry.key + 6),
             )),
           ),
         )),
