@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mde_home/main.dart';
+import 'package:mde_home/app/mde_home_app.dart';
 
 void main() {
   testWidgets('MDE Home shell renders dashboard', (tester) async {
