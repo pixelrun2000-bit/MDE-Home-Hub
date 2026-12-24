@@ -21,6 +21,9 @@ jobs:
       - name: Generate Android platform
         working-directory: apps/mobile
         run: flutter create --platforms=android --org com.mde.home .
+      - name: Configure MDE Home launcher icon
+        working-directory: apps/mobile
+        run: bash tooling/configure_launcher_icon.sh
       - name: Install dependencies
         working-directory: apps/mobile
         run: flutter pub get
