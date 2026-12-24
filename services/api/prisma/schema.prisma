@@ -1,0 +1,143 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Home {
+  id        String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name      String
+  timezone  String       @default("Africa/Cairo")
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime     @default(now()) @map("updated_at") @db.Timestamptz(6)
+  members   HomeMember[]
+  rooms     Room[]
+  hubs      Hub[]
+  devices   Device[]
+  automations Automation[]
+
+  @@map("homes")
+}
+
+model HomeMember {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  homeId    String   @map("home_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  role      String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  home      Home     @relation(fields: [homeId], references: [id], onDelete: Cascade)
+
+  @@unique([homeId, userId])
+  @@map("home_members")
+}
+
+model Room {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  homeId    String   @map("home_id") @db.Uuid
+  name      String
+  icon      String?
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  home      Home     @relation(fields: [homeId], references: [id], onDelete: Cascade)
+  devices   Device[]
+
+  @@map("rooms")
+}
+
+model Hub {
+  id                String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  homeId            String   @map("home_id") @db.Uuid
+  name              String
+  platform          String?
+  firmwareVersion   String?  @map("firmware_version")
+  status            String   @default("offline")
+  lastSeenAt        DateTime? @map("last_seen_at") @db.Timestamptz(6)
+  pairingSecretHash String?  @map("pairing_secret_hash")
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  home              Home     @relation(fields: [homeId], references: [id], onDelete: Cascade)
+  devices           Device[]
+
+  @@map("hubs")
+}
+
+model Device {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  homeId       String   @map("home_id") @db.Uuid
+  roomId       String?  @map("room_id") @db.Uuid
+  hubId        String?  @map("hub_id") @db.Uuid
+  name         String
+  kind         String
+  manufacturer String?
+  model        String?
+  protocol     String?
+  externalId   String?  @map("external_id")
+  capabilities Json     @default("[]")
+  state        Json     @default("{}")
+  status       String   @default("offline")
+  isSimulated  Boolean  @default(false) @map("is_simulated")
+  lastSeenAt   DateTime? @map("last_seen_at") @db.Timestamptz(6)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  home         Home     @relation(fields: [homeId], references: [id], onDelete: Cascade)
+  room         Room?    @relation(fields: [roomId], references: [id], onDelete: SetNull)
+  hub          Hub?     @relation(fields: [hubId], references: [id], onDelete: SetNull)
+  commands     DeviceCommand[]
+
+  @@unique([homeId, protocol, externalId])
+  @@index([homeId, roomId])
+  @@index([homeId, status])
+  @@map("devices")
+}
+
+model DeviceCommand {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deviceId    String   @map("device_id") @db.Uuid
+  requestedBy String?  @map("requested_by") @db.Uuid
+  command     String
+  payload     Json     @default("{}")
+  status      String   @default("queued")
+  error       String?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  completedAt DateTime? @map("completed_at") @db.Timestamptz(6)
+  device      Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  @@index([deviceId, createdAt])
+  @@map("device_commands")
+}
+
+model Automation {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  homeId        String   @map("home_id") @db.Uuid
+  name          String
+  enabled       Boolean  @default(true)
+  triggerConfig Json     @default("{}") @map("trigger_config")
+  conditions    Json     @default("[]")
+  actions       Json     @default("[]")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+  home          Home     @relation(fields: [homeId], references: [id], onDelete: Cascade)
+  runs          AutomationRun[]
+
+  @@map("automations")
+}
+
+model AutomationRun {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  automationId   String   @map("automation_id") @db.Uuid
+  status         String   @default("queued")
+  triggerPayload Json     @default("{}") @map("trigger_payload")
+  result         Json     @default("{}")
+  error          String?
+  startedAt      DateTime? @map("started_at") @db.Timestamptz(6)
+  finishedAt     DateTime? @map("finished_at") @db.Timestamptz(6)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  automation     Automation @relation(fields: [automationId], references: [id], onDelete: Cascade)
+
+  @@map("automation_runs")
+}
