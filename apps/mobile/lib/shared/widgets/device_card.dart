@@ -27,14 +27,14 @@ class DeviceCard extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Icon(icon, color: active ? AppTheme.blue : Colors.white60, size: 22),
+              Icon(icon, color: active ? AppTheme.blue : Colors.black54, size: 22),
               const Spacer(),
-              Container(width: 7, height: 7, decoration: BoxDecoration(shape: BoxShape.circle, color: device.isOnline ? Colors.greenAccent : Colors.white30)),
+              Container(width: 7, height: 7, decoration: BoxDecoration(shape: BoxShape.circle, color: device.isOnline ? Colors.green : Colors.black26)),
             ]),
             const Spacer(),
             Text(device.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
             const SizedBox(height: 3),
-            Text(device.isOnline ? (active ? 'On' : 'Off') : 'Offline', style: TextStyle(fontSize: 12, color: device.isOnline ? Colors.white60 : Colors.orangeAccent)),
+            Text(device.isOnline ? (active ? 'On' : 'Off') : 'Offline', style: TextStyle(fontSize: 12, color: device.isOnline ? Colors.black54 : Colors.orangeAccent)),
           ]),
         ),
       ),
