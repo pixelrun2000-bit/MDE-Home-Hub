@@ -14,7 +14,7 @@ class MdeHomeApp extends StatelessWidget {
       child: MaterialApp(
         title: 'MDE Home',
         debugShowCheckedModeBanner: false,
-        theme: AppTheme.dark,
+        theme: AppTheme.light,
         home: const HomeShell(),
       ),
     );
