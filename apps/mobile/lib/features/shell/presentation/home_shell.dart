@@ -4,6 +4,7 @@ import '../../devices/presentation/devices_page.dart';
 import '../../automations/presentation/automations_page.dart';
 import '../../assistant/presentation/assistant_page.dart';
 import '../../profile/presentation/profile_page.dart';
+import '../../more/presentation/more_pages_page.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -19,6 +20,7 @@ class _HomeShellState extends State<HomeShell> {
     AutomationsPage(),
     AssistantPage(),
     ProfilePage(),
+    MorePagesPage(),
   ];
 
   @override
@@ -34,6 +36,7 @@ class _HomeShellState extends State<HomeShell> {
           NavigationDestination(icon: Icon(Icons.auto_awesome_motion), label: 'Routines'),
           NavigationDestination(icon: Icon(Icons.graphic_eq_rounded), label: 'AI'),
           NavigationDestination(icon: Icon(Icons.person_outline), label: 'Profile'),
+          NavigationDestination(icon: Icon(Icons.apps_rounded), label: 'More'),
         ],
       ),
     );
